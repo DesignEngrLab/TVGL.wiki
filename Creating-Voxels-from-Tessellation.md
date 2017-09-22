@@ -1,0 +1,2 @@
+The method for creating voxels from the tessellation in TVGL is straightforward, but may be an entirely new concept compared to other implemementations.
+This page thus describes what happens in the VoxelizedSolid constructor.
