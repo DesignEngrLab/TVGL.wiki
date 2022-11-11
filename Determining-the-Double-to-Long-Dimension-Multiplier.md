@@ -17,3 +17,6 @@ So, this factor, B (365760000) is used in TVGL to convert to integer points, whi
 
 The max value would be 63+32 bits and taking the square root of that would be 2^47.5. This number divided by B is 544,162.5. This seems sufficiently high enough that is it unlikely a solid has real valued coordinates about 500,000. Still I would feel more comfortable if it were above 1 million. But there is not much benefit to adding just a few bits. Clipper's Int128 is optimized and works well, putting the largest coordinate value at 35 billion. It may be a good idea to benchmark the current Int128 approach with an Int96 approach.
 
+
+But in the interest of keeping things quick for SIMD operations, we would like to fit both X and Y into a single 128-bit vector or two longs. As a compromise, let us set B to (2^3)(3)(5^3)(127) = 381,000. This means that the input polygon as real-valued coordinates cannot exceed 7,971.
+
